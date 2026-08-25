@@ -1,479 +1,471 @@
-```html
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Helalur Rahman Swapon | Portfolio</title>
 
-    <style>
-        :root {
-            --primary: #0f172a;
-            --accent: #3b82f6;
-            --bg: #f8fafc;
-            --card: #ffffff;
-            --text-main: #1e293b;
-            --text-muted: #64748b;
-        }
+```
+<style>
+    :root {
+        --primary: #0f172a;
+        --accent: #3b82f6;
+        --bg: #f8fafc;
+        --card: #ffffff;
+        --text-main: #1e293b;
+        --text-muted: #64748b;
+    }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
 
-        html {
-            scroll-behavior: smooth;
-        }
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: var(--bg);
+        color: var(--text-main);
+        line-height: 1.6;
+        margin-left: 250px;
+    }
+
+    .container {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+
+    /* =========================
+       LEFT SIDEBAR
+    ========================= */
+
+    .sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 250px;
+        height: 100vh;
+        background: var(--primary);
+        padding: 25px 15px;
+        z-index: 1000;
+        box-shadow: 4px 0 15px rgba(0,0,0,0.15);
+        overflow-y: auto;
+    }
+
+    .sidebar-profile {
+        text-align: center;
+        padding-bottom: 20px;
+        margin-bottom: 15px;
+        border-bottom: 1px solid rgba(255,255,255,0.15);
+    }
+
+    .sidebar-profile img {
+        width: 85px;
+        height: 85px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 3px solid var(--accent);
+        margin-bottom: 10px;
+    }
+
+    .sidebar-profile h3 {
+        color: white;
+        font-size: 1.05rem;
+        margin-bottom: 0;
+    }
+
+    .sidebar a {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: #cbd5e1;
+        text-decoration: none;
+        padding: 12px 14px;
+        margin: 4px 0;
+        border-radius: 7px;
+        font-size: 0.92rem;
+        transition: all 0.3s ease;
+    }
+
+    .sidebar a:hover {
+        background: var(--accent);
+        color: white;
+        transform: translateX(4px);
+    }
+
+    .sidebar a.active {
+        background: var(--accent);
+        color: white;
+        font-weight: 600;
+    }
+
+    .menu-icon {
+        width: 20px;
+        text-align: center;
+    }
+
+    /* =========================
+       HEADER
+    ========================= */
+
+    header {
+        background:
+            linear-gradient(
+                rgba(15, 23, 42, 0.85),
+                rgba(15, 23, 42, 0.85)
+            ),
+            url('https://images.unsplash.com/photo-1449824913935-59a10b8d2000?auto=format&fit=crop&w=1920&q=80');
+
+        background-size: cover;
+        background-position: center;
+        color: white;
+        padding: 80px 0 60px;
+        text-align: center;
+        position: relative;
+    }
+
+    .profile-photo {
+        position: absolute;
+        top: 20px;
+        right: 40px;
+        width: 160px;
+        height: 160px;
+        border-radius: 50%;
+        border: 4px solid var(--accent);
+        object-fit: cover;
+        box-shadow: 0 6px 15px rgba(0,0,0,0.35);
+        transition: transform 0.3s ease;
+    }
+
+    .profile-photo:hover {
+        transform: scale(1.05);
+    }
+
+    header h1 {
+        font-size: 3rem;
+        margin-bottom: 10px;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+    }
+
+    .sub-tagline {
+        font-size: 1.2rem;
+        min-height: 1.5em;
+        margin-bottom: 20px;
+        font-weight: 300;
+        letter-spacing: 1px;
+        color: #cbd5e1;
+    }
+
+    .contact-bar {
+        display: flex;
+        justify-content: center;
+        gap: 25px;
+        flex-wrap: wrap;
+        margin-top: 15px;
+        font-size: 1rem;
+    }
+
+    .contact-bar a {
+        color: white;
+        text-decoration: none;
+        transition: 0.2s;
+    }
+
+    .contact-bar a:hover {
+        color: var(--accent);
+    }
+
+    .address {
+        font-size: 0.9rem;
+        color: #cbd5e1;
+        margin-top: 15px;
+    }
+
+    /* =========================
+       SECTIONS
+    ========================= */
+
+    section {
+        padding: 60px 0;
+        border-bottom: 1px solid #e2e8f0;
+        scroll-margin-top: 20px;
+    }
+
+    .section-title {
+        font-size: 1.6rem;
+        color: var(--primary);
+        margin-bottom: 30px;
+        border-left: 5px solid var(--accent);
+        padding-left: 15px;
+        text-transform: uppercase;
+    }
+
+    /* =========================
+       ITEM CARDS
+    ========================= */
+
+    .item {
+        margin-bottom: 30px;
+        background: var(--card);
+        padding: 30px;
+        border-radius: 8px;
+        box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+        transition: transform 0.3s ease, border-color 0.3s ease;
+        border: 1px solid transparent;
+    }
+
+    .item:hover {
+        transform: translateY(-5px);
+        border-color: var(--accent);
+    }
+
+    .item-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 10px;
+    }
+
+    .item-title {
+        font-weight: 700;
+        font-size: 1.2rem;
+        color: var(--primary);
+    }
+
+    .item-title a {
+        color: var(--accent);
+        text-decoration: none;
+    }
+
+    .item-date {
+        font-size: 0.85rem;
+        color: var(--text-muted);
+        font-weight: 600;
+        white-space: nowrap;
+        margin-left: 20px;
+    }
+
+    .item ul {
+        list-style: disc;
+        margin-left: 20px;
+        color: #475569;
+    }
+
+    .item p {
+        color: #475569;
+    }
+
+    .tools-box {
+        margin-top: 15px;
+        font-size: 0.9rem;
+        background: #f1f5f9;
+        padding: 8px 15px;
+        border-radius: 5px;
+        font-weight: 600;
+    }
+
+    /* =========================
+       SKILLS TABLE
+    ========================= */
+
+    .skills-container {
+        overflow-x: auto;
+    }
+
+    .skills-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+    }
+
+    .skills-table td {
+        padding: 12px 15px;
+        border: 1px solid #e2e8f0;
+        vertical-align: top;
+    }
+
+    .skills-table td:first-child {
+        width: 30%;
+        font-weight: 700;
+        background: #f8fafc;
+        color: var(--primary);
+    }
+
+    /* =========================
+       CERTIFICATIONS
+    ========================= */
+
+    .cert-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 20px;
+    }
+
+    .cert-item {
+        padding: 20px;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        background: white;
+        transition: 0.3s;
+    }
+
+    .cert-item:hover {
+        border-color: var(--accent);
+        transform: scale(1.02);
+    }
+
+    .cert-link {
+        color: var(--accent);
+        text-decoration: none;
+        font-size: 0.85rem;
+        display: block;
+        margin-top: 10px;
+        font-weight: 600;
+    }
+
+    /* =========================
+       REFERENCES
+    ========================= */
+
+    .ref-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+    }
+
+    .ref-content {
+        line-height: 1.4;
+        font-size: 0.95rem;
+    }
+
+    .ref-content strong a {
+        color: var(--primary);
+        text-decoration: none;
+        display: block;
+        font-size: 1.1rem;
+        margin-bottom: 5px;
+    }
+
+    .ref-content strong a:hover {
+        color: var(--accent);
+    }
+
+    .ref-email {
+        color: var(--accent);
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+    /* =========================
+       DOWNLOAD CV
+    ========================= */
+
+    .download-container {
+        text-align: center;
+        padding: 40px 0;
+    }
+
+    .download-btn {
+        background-color: var(--accent);
+        color: white;
+        padding: 15px 35px;
+        text-decoration: none;
+        font-weight: bold;
+        border-radius: 50px;
+        transition: 0.3s;
+        display: inline-block;
+        box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+    }
+
+    .download-btn:hover {
+        background-color: var(--primary);
+        transform: translateY(-3px);
+    }
+
+    /* =========================
+       FOOTER
+    ========================= */
+
+    footer {
+        padding: 40px;
+        text-align: center;
+        color: var(--text-muted);
+        font-size: 0.9rem;
+        border-top: 1px solid #e2e8f0;
+    }
+
+    /* =========================
+       MOBILE
+    ========================= */
+
+    @media (max-width: 768px) {
 
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: var(--bg);
-            color: var(--text-main);
-            line-height: 1.6;
-            margin-left: 250px;
+            margin-left: 0;
         }
-
-        .container {
-            max-width: 1000px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-
-        /* =========================
-           LEFT SIDEBAR
-        ========================= */
 
         .sidebar {
-            position: fixed;
-            left: 0;
-            top: 0;
-            width: 250px;
-            height: 100vh;
-            background: var(--primary);
-            padding: 25px 15px;
-            z-index: 1000;
-            box-shadow: 4px 0 15px rgba(0,0,0,0.15);
-            overflow-y: auto;
+            position: static;
+            width: 100%;
+            height: auto;
+            padding: 10px;
         }
 
         .sidebar-profile {
-            text-align: center;
-            padding-bottom: 20px;
-            margin-bottom: 15px;
-            border-bottom: 1px solid rgba(255,255,255,0.15);
+            padding-bottom: 10px;
+            margin-bottom: 8px;
         }
 
         .sidebar-profile img {
-            width: 85px;
-            height: 85px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 3px solid var(--accent);
-            margin-bottom: 10px;
-        }
-
-        .sidebar-profile h3 {
-            color: white;
-            font-size: 1.05rem;
-            margin-bottom: 3px;
-        }
-
-        .sidebar-profile p {
-            color: #94a3b8;
-            font-size: 0.78rem;
+            width: 65px;
+            height: 65px;
         }
 
         .sidebar a {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            color: #cbd5e1;
-            text-decoration: none;
-            padding: 12px 14px;
-            margin: 4px 0;
-            border-radius: 7px;
-            font-size: 0.92rem;
-            transition: all 0.3s ease;
-        }
-
-        .sidebar a:hover {
-            background: var(--accent);
-            color: white;
-            transform: translateX(4px);
-        }
-
-        .sidebar a.active {
-            background: var(--accent);
-            color: white;
-            font-weight: 600;
-        }
-
-        .menu-icon {
-            width: 20px;
-            text-align: center;
-        }
-
-        /* =========================
-           HEADER
-        ========================= */
-
-        header {
-            background:
-                linear-gradient(
-                    rgba(15, 23, 42, 0.85),
-                    rgba(15, 23, 42, 0.85)
-                ),
-                url('https://images.unsplash.com/photo-1449824913935-59a10b8d2000?auto=format&fit=crop&w=1920&q=80');
-
-            background-size: cover;
-            background-position: center;
-            color: white;
-            padding: 80px 0 60px;
-            text-align: center;
-            position: relative;
+            display: inline-flex;
+            padding: 8px 10px;
+            margin: 3px;
+            font-size: 0.82rem;
         }
 
         .profile-photo {
-            position: absolute;
-            top: 20px;
-            right: 40px;
-            width: 160px;
-            height: 160px;
-            border-radius: 50%;
-            border: 4px solid var(--accent);
-            object-fit: cover;
-            box-shadow: 0 6px 15px rgba(0,0,0,0.35);
-            transition: transform 0.3s ease;
-        }
-
-        .profile-photo:hover {
-            transform: scale(1.05);
+            position: static;
+            margin: 0 auto 20px;
+            display: block;
         }
 
         header h1 {
-            font-size: 3rem;
-            margin-bottom: 10px;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-        }
-
-        .sub-tagline {
-            font-size: 1.2rem;
-            min-height: 1.5em;
-            margin-bottom: 20px;
-            font-weight: 300;
-            letter-spacing: 1px;
-            color: #cbd5e1;
-        }
-
-        .contact-bar {
-            display: flex;
-            justify-content: center;
-            gap: 25px;
-            flex-wrap: wrap;
-            margin-top: 15px;
-            font-size: 1rem;
-        }
-
-        .contact-bar a {
-            color: white;
-            text-decoration: none;
-            transition: 0.2s;
-        }
-
-        .contact-bar a:hover {
-            color: var(--accent);
-        }
-
-        .contact-bar span,
-        .contact-bar a {
-            font-weight: 400;
-        }
-
-        .address {
-            font-size: 0.9rem;
-            color: #cbd5e1;
-            margin-top: 15px;
-        }
-
-        /* =========================
-           SECTIONS
-        ========================= */
-
-        section {
-            padding: 60px 0;
-            border-bottom: 1px solid #e2e8f0;
-            scroll-margin-top: 20px;
-        }
-
-        .section-title {
-            font-size: 1.6rem;
-            color: var(--primary);
-            margin-bottom: 30px;
-            border-left: 5px solid var(--accent);
-            padding-left: 15px;
-            text-transform: uppercase;
-        }
-
-        /* =========================
-           ITEM CARDS
-        ========================= */
-
-        .item {
-            margin-bottom: 30px;
-            background: var(--card);
-            padding: 30px;
-            border-radius: 8px;
-            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
-            transition: transform 0.3s ease, border-color 0.3s ease;
-            border: 1px solid transparent;
-        }
-
-        .item:hover {
-            transform: translateY(-5px);
-            border-color: var(--accent);
+            font-size: 2rem;
         }
 
         .item-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            margin-bottom: 10px;
-        }
-
-        .item-title {
-            font-weight: 700;
-            font-size: 1.2rem;
-            color: var(--primary);
-        }
-
-        .item-title a {
-            color: var(--accent);
-            text-decoration: none;
+            flex-direction: column;
         }
 
         .item-date {
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            font-weight: 600;
-            white-space: nowrap;
-            margin-left: 20px;
+            margin-left: 0;
+            margin-top: 5px;
         }
 
-        .item ul {
-            list-style: disc;
-            margin-left: 20px;
-            color: #475569;
-        }
-
-        .item p {
-            color: #475569;
-        }
-
-        .tools-box {
-            margin-top: 15px;
-            font-size: 0.9rem;
-            background: #f1f5f9;
-            padding: 8px 15px;
-            border-radius: 5px;
-            font-weight: 600;
-        }
-
-        /* =========================
-           SKILLS TABLE
-        ========================= */
-
-        .skills-container {
-            overflow-x: auto;
-        }
-
-        .skills-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 10px;
+        .ref-grid {
+            grid-template-columns: 1fr;
         }
 
         .skills-table td {
-            padding: 12px 15px;
-            border: 1px solid #e2e8f0;
-            vertical-align: top;
-        }
-
-        .skills-table td:first-child {
-            width: 30%;
-            font-weight: 700;
-            background: #f8fafc;
-            color: var(--primary);
-        }
-
-        /* =========================
-           CERTIFICATIONS
-        ========================= */
-
-        .cert-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 20px;
-        }
-
-        .cert-item {
-            padding: 20px;
-            border: 1px solid #e2e8f0;
-            border-radius: 8px;
-            background: white;
-            transition: 0.3s;
-        }
-
-        .cert-item:hover {
-            border-color: var(--accent);
-            transform: scale(1.02);
-        }
-
-        .cert-link {
-            color: var(--accent);
-            text-decoration: none;
-            font-size: 0.85rem;
             display: block;
-            margin-top: 10px;
-            font-weight: 600;
+            width: 100% !important;
         }
+    }
+</style>
+```
 
-        /* =========================
-           REFERENCES
-        ========================= */
-
-        .ref-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 40px;
-        }
-
-        .ref-content {
-            line-height: 1.4;
-            font-size: 0.95rem;
-        }
-
-        .ref-content strong a {
-            color: var(--primary);
-            text-decoration: none;
-            display: block;
-            font-size: 1.1rem;
-            margin-bottom: 5px;
-        }
-
-        .ref-content strong a:hover {
-            color: var(--accent);
-        }
-
-        .ref-email {
-            color: var(--accent);
-            text-decoration: none;
-            font-weight: 600;
-        }
-
-        /* =========================
-           DOWNLOAD CV
-        ========================= */
-
-        .download-container {
-            text-align: center;
-            padding: 60px 0;
-        }
-
-        .download-btn {
-            background-color: var(--accent);
-            color: white;
-            padding: 15px 35px;
-            text-decoration: none;
-            font-weight: bold;
-            border-radius: 50px;
-            transition: 0.3s;
-            display: inline-block;
-            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
-        }
-
-        .download-btn:hover {
-            background-color: var(--primary);
-            transform: translateY(-3px);
-        }
-
-        /* =========================
-           FOOTER
-        ========================= */
-
-        footer {
-            padding: 40px;
-            text-align: center;
-            color: var(--text-muted);
-            font-size: 0.9rem;
-            border-top: 1px solid #e2e8f0;
-        }
-
-        /* =========================
-           MOBILE RESPONSIVE
-        ========================= */
-
-        @media (max-width: 768px) {
-
-            body {
-                margin-left: 0;
-            }
-
-            .sidebar {
-                position: static;
-                width: 100%;
-                height: auto;
-                padding: 10px;
-                display: block;
-            }
-
-            .sidebar-profile {
-                padding-bottom: 10px;
-                margin-bottom: 8px;
-            }
-
-            .sidebar-profile img {
-                width: 65px;
-                height: 65px;
-            }
-
-            .sidebar a {
-                display: inline-flex;
-                padding: 8px 10px;
-                margin: 3px;
-                font-size: 0.82rem;
-            }
-
-            .profile-photo {
-                position: static;
-                margin: 0 auto 20px;
-                display: block;
-            }
-
-            header h1 {
-                font-size: 2rem;
-            }
-
-            .item-header {
-                flex-direction: column;
-            }
-
-            .item-date {
-                margin-left: 0;
-                margin-top: 5px;
-            }
-
-            .ref-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .skills-table td {
-                display: block;
-                width: 100% !important;
-            }
-        }
-    </style>
 </head>
 
 <body>
@@ -484,60 +476,67 @@
 
 <nav class="sidebar">
 
-    <div class="sidebar-profile">
-        <img src="swapon image.jpg" alt="Helalur Rahman Swapon">
+```
+<div class="sidebar-profile">
 
-        <h3>Helalur Rahman Swapon</h3>
-        <p>Urban Planner | GIS Analyst</p>
-    </div>
+    <img
+        src="swapon image.jpg"
+        alt="Helalur Rahman Swapon"
+    >
 
-    <a href="#home" class="active">
-        <span class="menu-icon">⌂</span>
-        Swapon's Profile
-    </a>
+    <h3>
+        Helalur Rahman Swapon
+    </h3>
 
-    <a href="#career-objective">
-        <span class="menu-icon">▣</span>
-        Career Objective
-    </a>
+</div>
 
-    <a href="#academic-credential">
-        <span class="menu-icon">🎓</span>
-        Academic Credential
-    </a>
+<a href="#home" class="active">
+    <span class="menu-icon">⌂</span>
+    Swapon's Profile
+</a>
 
-    <a href="#research-projects">
-        <span class="menu-icon">🔬</span>
-        Research Projects
-    </a>
+<a href="#career-objective">
+    <span class="menu-icon">▣</span>
+    Career Objective
+</a>
 
-    <a href="#work-experience">
-        <span class="menu-icon">💼</span>
-        Work Experience
-    </a>
+<a href="#academic-credential">
+    <span class="menu-icon">🎓</span>
+    Academic Credential
+</a>
 
-    <a href="#skills-summary">
-        <span class="menu-icon">⚙</span>
-        Skills Summary
-    </a>
+<a href="#research-projects">
+    <span class="menu-icon">🔬</span>
+    Research Projects
+</a>
 
-    <a href="#certifications">
-        <span class="menu-icon">📜</span>
-        Certifications
-    </a>
+<a href="#work-experience">
+    <span class="menu-icon">💼</span>
+    Work Experience
+</a>
 
-    <a href="#references">
-        <span class="menu-icon">👤</span>
-        References
-    </a>
+<a href="#skills-summary">
+    <span class="menu-icon">⚙</span>
+    Skills Summary
+</a>
 
-    <a href="#download-cv">
-        <span class="menu-icon">⬇</span>
-        Download CV
-    </a>
+<a href="#certifications">
+    <span class="menu-icon">📜</span>
+    Certifications
+</a>
+
+<a href="#references">
+    <span class="menu-icon">👤</span>
+    References
+</a>
+
+<a href="#download-cv">
+    <span class="menu-icon">⬇</span>
+    Download CV
+</a>
+```
 
 </nav>
-
 
 <!-- =========================
      HOME / PROFILE
@@ -545,1113 +544,1016 @@
 
 <header id="home">
 
-    <div class="container">
+```
+<div class="container">
 
-        <img
-            src="swapon image.jpg"
-            alt="Helalur Rahman Swapon"
-            class="profile-photo"
+    <img
+        src="swapon image.jpg"
+        alt="Helalur Rahman Swapon"
+        class="profile-photo"
+    >
+
+    <h1>
+        Helalur Rahman Swapon
+    </h1>
+
+    <p
+        class="sub-tagline"
+        id="dynamic-tagline"
+    ></p>
+
+    <div class="contact-bar">
+
+        <a
+            href="https://www.linkedin.com/in/helalur-rahman-swapon"
+            target="_blank"
         >
+            LinkedIn
+        </a>
 
-        <h1>Helalur Rahman Swapon</h1>
+        <a
+            href="https://hrswapon.github.io/helalur-rahman-swapon/"
+            target="_blank"
+        >
+            Portfolio
+        </a>
 
-        <p class="sub-tagline" id="dynamic-tagline"></p>
+        <a href="mailto:hrswapon00@gmail.com">
+            Email
+        </a>
 
-        <div class="contact-bar">
+        <a href="tel:+8801785242400">
+            Phone
+        </a>
 
-            <a
-                href="https://www.linkedin.com/in/helalur-rahman-swapon"
-                target="_blank"
-            >
-                LinkedIn
-            </a>
+        <span>
+            Date of Birth: August 29, 2002
+        </span>
 
-            <a
-                href="https://hrswapon.github.io/helalur-rahman-swapon/"
-                target="_blank"
-            >
-                Portfolio
-            </a>
+    </div>
 
-            <a href="mailto:hrswapon00@gmail.com">
-                Email
-            </a>
+    <p class="address">
+        Kuabashi, Kuabashi-6610, Foiljana, Chatmohor, Pabna, Bangladesh
+    </p>
 
-            <a href="tel:+8801785242400">
-                Phone
-            </a>
+</div>
+```
 
-            <span>
-                Date of Birth: August 29, 2002
+</header>
+
+<div class="container">
+
+```
+<!-- CAREER OBJECTIVE -->
+
+<section id="career-objective">
+
+    <h2 class="section-title">
+        Career Objective
+    </h2>
+
+    <p style="text-align: justify;">
+        A passionate and dedicated Urban and Regional Planning graduate
+        with strong expertise in GIS, remote sensing, spatial data
+        analysis, and urban research. Proficient in Python programming,
+        ArcGIS, and statistical analysis tools, with hands-on experience
+        in GIS mapping, spatial database development, field surveys,
+        and geospatial research. Seeking opportunities as a GIS Analyst,
+        Spatial Data Analyst, or Urban Planner, where I can apply
+        data-driven and geospatial solutions to address real-world
+        urban, environmental, and infrastructure challenges while
+        contributing to innovative planning and sustainable development.
+    </p>
+
+</section>
+
+
+<!-- ACADEMIC CREDENTIAL -->
+
+<section id="academic-credential">
+
+    <h2 class="section-title">
+        Academic Credential
+    </h2>
+
+    <div class="item">
+
+        <div class="item-header">
+
+            <span class="item-title">
+
+                <a
+                    href="https://www.ruet.ac.bd/"
+                    target="_blank"
+                >
+                    Rajshahi University of Engineering & Technology (RUET)
+                </a>
+
+            </span>
+
+            <span class="item-date">
+                March 2022 – July 2026
             </span>
 
         </div>
 
-        <p class="address">
-            Kuabashi, Kuabashi-6610, Foiljana, Chatmohor, Pabna, Bangladesh
+        <p>
+            Bachelor of Urban and Regional Planning (BURP),
+            CGPA: 3.39/4.00
         </p>
 
     </div>
 
-</header>
 
+    <div class="item">
 
-<div class="container">
+        <div class="item-header">
 
+            <span class="item-title">
+                Rajuk Uttara Model College (RUMC)
+            </span>
 
-    <!-- =========================
-         CAREER OBJECTIVE
-    ========================= -->
+            <span class="item-date">
+                Passing Year: 2020
+            </span>
 
-    <section id="career-objective">
+        </div>
 
-        <h2 class="section-title">
-            Career Objective
-        </h2>
-
-        <p style="text-align: justify;">
-            A passionate and dedicated Urban and Regional Planning graduate
-            with strong expertise in GIS, remote sensing, spatial data
-            analysis, and urban research. Proficient in Python programming,
-            ArcGIS, and statistical analysis tools, with hands-on experience
-            in GIS mapping, spatial database development, field surveys,
-            and geospatial research. Seeking opportunities as a GIS Analyst,
-            Spatial Data Analyst, or Urban Planner, where I can apply
-            data-driven and geospatial solutions to address real-world
-            urban, environmental, and infrastructure challenges while
-            contributing to innovative planning and sustainable development.
+        <p>
+            Higher Secondary Certificate (HSC) – Science,
+            GPA: 5.00/5.00
         </p>
 
-    </section>
+    </div>
 
 
-    <!-- =========================
-         ACADEMIC CREDENTIAL
-    ========================= -->
+    <div class="item">
 
-    <section id="academic-credential">
+        <div class="item-header">
 
-        <h2 class="section-title">
-            Academic Credential
-        </h2>
+            <span class="item-title">
+                Foiljana High School (FHS)
+            </span>
 
-        <div class="item">
+            <span class="item-date">
+                Passing Year: 2018
+            </span>
 
-            <div class="item-header">
+        </div>
 
-                <span class="item-title">
-                    <a
-                        href="https://www.ruet.ac.bd/"
-                        target="_blank"
-                    >
-                        Rajshahi University of Engineering & Technology (RUET)
-                    </a>
-                </span>
+        <p>
+            Secondary School Certificate (SSC) – Science,
+            GPA: 5.00/5.00
+        </p>
 
-                <span class="item-date">
-                    March 2022 – July 2026
-                </span>
+    </div>
 
-            </div>
+</section>
 
+
+<!-- RESEARCH PROJECTS -->
+
+<section id="research-projects">
+
+    <h2 class="section-title">
+        Research Projects
+    </h2>
+
+    <div class="item">
+
+        <div class="item-header">
+
+            <span class="item-title">
+                Multi-Temporal Satellite Imagery and Machine Learning
+                for Earthquake Precursor Detection and Risk Zone
+                Classification: A Study of Ten High-Seismicity Countries
+            </span>
+
+            <span class="item-date">
+                Status: Ongoing
+            </span>
+
+        </div>
+
+        <ul>
+
+            <li>
+                Designed a multi-country research framework integrating
+                multi-temporal satellite imagery, GIS, and deep learning
+                (CNN) to classify earthquake-affected, pre-event
+                (danger), and safe zones across ten high-seismicity
+                countries.
+            </li>
+
+        </ul>
+
+    </div>
+
+
+    <div class="item">
+
+        <div class="item-header">
+
+            <span class="item-title">
+                Assessing Gendered Climate Vulnerability and Women's
+                Empowerment Through Community-Based Disaster Risk
+                Reduction in Southern Coastal Region of Bangladesh
+            </span>
+
+            <span class="item-date">
+                EFAST-2026, Paper ID: 527
+            </span>
+
+        </div>
+
+        <ul>
+
+            <li>
+                Conducted a mixed-methods climate vulnerability assessment
+                using household surveys, KIIs, FGDs, GIS, ArcGIS, and
+                Python to develop Climate Vulnerability Index (CVI) maps
+                and assess gendered disaster risk and women's empowerment
+                for Community-Based Disaster Risk Reduction (CBDRR) in
+                coastal Bangladesh.
+            </li>
+
+        </ul>
+
+    </div>
+
+
+    <div class="item">
+
+        <div class="item-header">
+
+            <span class="item-title">
+                DSAS-Based Analysis of Riverbank Erosion in Bagha
+                Upazila, Rajshahi District: Exploring Socio-Economic
+                Impacts and Adaptation Strategies
+            </span>
+
+        </div>
+
+        <ul>
+
+            <li>
+                Applied GIS, Remote Sensing (Landsat), DSAS, and
+                participatory research methods (FGDs, PRA, Atlas.ti)
+                to assess riverbank erosion dynamics, socio-economic
+                impacts, and inform climate adaptation and sustainable
+                river management in Bangladesh.
+            </li>
+
+        </ul>
+
+    </div>
+
+
+    <div class="item">
+
+        <div class="item-header">
+
+            <span class="item-title">
+                Streetscape Designing for Context-Specific Urban Roads
+                Using Environmental and Cultural Elements
+            </span>
+
+        </div>
+
+        <ul>
+
+            <li>
+                Developed climate-responsive and culturally sensitive
+                streetscape strategies by incorporating ecological design,
+                carbon sequestration planning, urban heat mitigation,
+                and local cultural elements, providing a replicable
+                framework for sustainable streetscape development in
+                intermediate South Asian cities.
+            </li>
+
+        </ul>
+
+    </div>
+
+
+    <div class="item">
+
+        <div class="item-header">
+
+            <span class="item-title">
+                Inter-Industrial Flow Analysis using Multiplier Effects
+                and Graph Theory
+            </span>
+
+        </div>
+
+        <ul>
+
+            <li>
+                Integrated Input–Output analysis, Structural Multiplier
+                Analysis, and Graph Theory to identify key industrial
+                linkages and high-impact sectors for sustainable economic
+                planning in Bangladesh.
+            </li>
+
+        </ul>
+
+    </div>
+
+
+    <div class="item">
+
+        <div class="item-header">
+
+            <span class="item-title">
+                Route-wise Railway Profit Prediction Using Bayesian
+                Hierarchical Modeling in West Zone, Bangladesh
+            </span>
+
+        </div>
+
+        <ul>
+
+            <li>
+                Developed a Bayesian Hierarchical Model to predict
+                route-wise railway profitability in Bangladesh's West
+                Zone, enabling data-driven route rationalization and
+                financial planning using multi-year passenger and
+                revenue data.
+            </li>
+
+        </ul>
+
+    </div>
+
+
+    <div class="item">
+
+        <div class="item-header">
+
+            <span class="item-title">
+                Examining Traffic Patterns and Intersection Performance
+                at Aam Chottor Intersection in Rajshahi City: Findings
+                from a Traffic Volume Survey
+            </span>
+
+        </div>
+
+        <ul>
+
+            <li>
+                The research evaluated intersection performance using
+                PCU, V/C ratio, and Peak Hour Factor (PHF), providing
+                recommendations for improving urban traffic management
+                and transportation planning.
+            </li>
+
+        </ul>
+
+    </div>
+
+
+    <div class="item">
+
+        <div class="item-header">
+
+            <span class="item-title">
+                Assessment of Scenario-Based Sectoral Carbon Emission
+                Reduction Pathways for Bangladesh
+            </span>
+
+        </div>
+
+        <ul>
+
+            <li>
+                Applied Input-Output (I-O) analysis, Marginal Abatement
+                Cost Curve (MACC) modeling, and Graph Theory to evaluate
+                sectoral emissions, industrial linkages, and sustainable
+                development strategies.
+            </li>
+
+        </ul>
+
+    </div>
+
+
+    <div class="item">
+
+        <div class="item-header">
+
+            <span class="item-title">
+                Exploring the Challenges and Opportunities of Migratory
+                Students in Social, Economic, and Health Integration,
+                Rajshahi, Bangladesh
+            </span>
+
+        </div>
+
+        <ul>
+
+            <li>
+                Conducted questionnaire survey, SPSS-based data analysis,
+                and statistical interpretation to provide evidence-based
+                recommendations for improving student well-being and
+                integration.
+            </li>
+
+        </ul>
+
+    </div>
+
+
+    <div class="item">
+
+        <div class="item-header">
+
+            <span class="item-title">
+                Unveiling Potentials: A Strategic Initiative for
+                Enhancing Recreational Facility and Improving Tourist
+                Amenities at "I BADH", Rajshahi, Bangladesh
+            </span>
+
+        </div>
+
+        <ul>
+
+            <li>
+                Developed a comprehensive recreational master plan using
+                site analysis, field surveys, AutoCAD, SketchUp, and
+                policy evaluation to enhance tourism, environmental
+                sustainability, and community well-being.
+            </li>
+
+        </ul>
+
+    </div>
+
+</section>
+
+
+<!-- WORK EXPERIENCE -->
+
+<section id="work-experience">
+
+    <h2 class="section-title">
+        Work Experience
+    </h2>
+
+
+    <div class="item">
+
+        <div class="item-header">
+
+            <span class="item-title">
+                GIS Analyst – Vista Consultants BD, Bangladesh
+            </span>
+
+            <span class="item-date">
+                July 05, 2025 – August 01, 2026
+            </span>
+
+        </div>
+
+        <ul>
+
+            <li>
+                Contributed to urban planning and infrastructure projects
+                under the Improving Urban Governance & Infrastructure
+                Program (IUGIP).
+            </li>
+
+            <li>
+                Assisted in water supply management, wastewater management,
+                and solid waste management planning and analysis.
+            </li>
+
+            <li>
+                Prepared and digitized Mouza maps using drone imagery
+                and GIS techniques.
+            </li>
+
+            <li>
+                Updated and maintained geospatial databases to support
+                planning and project implementation.
+            </li>
+
+            <li>
+                Supported field surveys, spatial data collection,
+                map preparation, and technical reporting.
+            </li>
+
+        </ul>
+
+        <div class="tools-box">
+            Tools: ArcGIS, Drone Imagery, GIS Mapping,
+            Spatial Databases, Microsoft Office
+        </div>
+
+    </div>
+
+
+    <div class="item">
+
+        <div class="item-header">
+
+            <span class="item-title">
+
+                Internship –
+                <a
+                    href="https://www.scplbd.com/"
+                    target="_blank"
+                >
+                    Sheltech Consultants (Pvt.) Ltd.
+                </a>
+                Dhaka, Bangladesh
+
+            </span>
+
+            <span class="item-date">
+                Feb 28, 2025 – Mar 25, 2025
+            </span>
+
+        </div>
+
+        <ul>
+
+            <li>
+                Assisted in urban and infrastructure planning projects
+                through research and GIS-based analysis
+            </li>
+
+            <li>
+                Prepared technical reports and supported consultants
+                in field surveys
+            </li>
+
+            <li>
+                Gained practical exposure to master planning,
+                consultancy workflows, and spatial data handling
+            </li>
+
+        </ul>
+
+        <div class="tools-box">
+            Tools: ArcGIS, KoboToolbox, MS Office, GIS Mapping
+        </div>
+
+    </div>
+
+
+    <div class="item">
+
+        <div class="item-header">
+
+            <span class="item-title">
+
+                Research Assistant (RA) –
+                <a
+                    href="https://dncc.gov.bd/"
+                    target="_blank"
+                >
+                    Dhaka North City Corporation
+                </a>
+                (DNCC), in collaboration with Global Development
+                and Research Initiative (GDRI), Dhaka, Bangladesh
+
+            </span>
+
+            <span class="item-date">
+                Jun 2, 2024 – Sep 30, 2024
+            </span>
+
+        </div>
+
+        <ul>
+
+            <li>
+                Designed and conducted surveys and questionnaires
+            </li>
+
+            <li>
+                Collected, processed, and analyzed large-scale
+                urban data
+            </li>
+
+            <li>
+                Produced GIS maps and analytical outputs for
+                research purposes
+            </li>
+
+        </ul>
+
+        <div class="tools-box">
+            Tools: ArcGIS, Excel, Stata
+        </div>
+
+    </div>
+
+
+    <div class="item">
+
+        <div class="item-header">
+
+            <span class="item-title">
+                Programme Management –
+                “Planning Carnival 2022” – URP, RUET
+            </span>
+
+            <span class="item-date">
+                Nov 20, 2022 – Nov 25, 2022
+            </span>
+
+        </div>
+
+        <ul>
+
+            <li>
+                Assisted in organizing academic and technical events
+                related to planning and GIS
+            </li>
+
+            <li>
+                Coordinated with students and faculty for smooth
+                program execution
+            </li>
+
+        </ul>
+
+    </div>
+
+</section>
+
+
+<!-- SKILLS SUMMARY -->
+
+<section id="skills-summary">
+
+    <h2 class="section-title">
+        Skills Summary
+    </h2>
+
+    <div class="skills-container">
+
+        <table class="skills-table">
+
+            <tr>
+                <td>GIS & Remote Sensing</td>
+                <td>
+                    ArcGIS Desktop/Pro (Advanced), QGIS,
+                    Google Earth Pro, ERDAS, ENVI,
+                    DroneDeploy, Pix4D
+                </td>
+            </tr>
+
+            <tr>
+                <td>Programming</td>
+                <td>
+                    Python, C, HTML
+                </td>
+            </tr>
+
+            <tr>
+                <td>
+                    Data Analysis, Database Management & Statistics
+                </td>
+
+                <td>
+                    Microsoft Excel, SPSS, Stata, MySQL,
+                    Microsoft SQL, Microsoft PowerBI
+                </td>
+            </tr>
+
+            <tr>
+                <td>Survey & Field Tools</td>
+                <td>
+                    KoboToolbox, ArcMap, FieldSurvey
+                </td>
+            </tr>
+
+            <tr>
+                <td>Documentation & Collaboration</td>
+                <td>
+                    Microsoft Office Suites, Google Suites,
+                    Canva, Mendeley Citation Tools,
+                    Jupyter Notebook (Anaconda Navigator)
+                </td>
+            </tr>
+
+            <tr>
+                <td>Soft Skills</td>
+                <td>
+                    Leadership & Adaptability, Time Management,
+                    Team Collaboration, Problem Solving,
+                    Communication
+                </td>
+            </tr>
+
+        </table>
+
+    </div>
+
+</section>
+
+
+<!-- CERTIFICATIONS -->
+
+<section id="certifications">
+
+    <h2 class="section-title">
+        Certifications
+    </h2>
+
+    <div class="cert-grid">
+
+        <div class="cert-item">
+            <strong>
+                Drone-Based Geospatial Data Collection and Processing
+            </strong>
             <p>
-                Bachelor of Urban and Regional Planning (BURP),
-                CGPA: 3.39/4.00
+                Department of URP, RUET | GIS Club & Tiller
             </p>
-
         </div>
 
-
-        <div class="item">
-
-            <div class="item-header">
-
-                <span class="item-title">
-                    Rajuk Uttara Model College (RUMC)
-                </span>
-
-                <span class="item-date">
-                    Passing Year: 2020
-                </span>
-
-            </div>
-
+        <div class="cert-item">
+            <strong>
+                Basic Programming with Python
+            </strong>
             <p>
-                Higher Secondary Certificate (HSC) – Science,
-                GPA: 5.00/5.00
+                EDGE-RUET IICT Digital Skills Training Program
+                <br>
+                (RUET × BCC × ICT Division)
             </p>
-
         </div>
 
-
-        <div class="item">
-
-            <div class="item-header">
-
-                <span class="item-title">
-                    Foiljana High School (FHS)
-                </span>
-
-                <span class="item-date">
-                    Passing Year: 2018
-                </span>
-
-            </div>
-
-            <p>
-                Secondary School Certificate (SSC) – Science,
-                GPA: 5.00/5.00
-            </p>
-
-        </div>
-
-    </section>
-
-
-    <!-- =========================
-         RESEARCH PROJECTS
-    ========================= -->
-
-    <section id="research-projects">
-
-        <h2 class="section-title">
-            Research Projects
-        </h2>
-
-
-        <div class="item">
-
-            <div class="item-header">
-
-                <span class="item-title">
-                    Multi-Temporal Satellite Imagery and Machine Learning
-                    for Earthquake Precursor Detection and Risk Zone
-                    Classification: A Study of Ten High-Seismicity Countries
-                </span>
-
-                <span class="item-date">
-                    Status: Ongoing
-                </span>
-
-            </div>
-
-            <ul>
-                <li>
-                    Designed a multi-country research framework integrating
-                    multi-temporal satellite imagery, GIS, and deep learning
-                    (CNN) to classify earthquake-affected, pre-event
-                    (danger), and safe zones across ten high-seismicity
-                    countries.
-                </li>
-            </ul>
-
-        </div>
-
-
-        <div class="item">
-
-            <div class="item-header">
-
-                <span class="item-title">
-                    Assessing Gendered Climate Vulnerability and Women's
-                    Empowerment Through Community-Based Disaster Risk
-                    Reduction in Southern Coastal Region of Bangladesh
-                </span>
-
-                <span class="item-date">
-                    EFAST-2026, Paper ID: 527
-                </span>
-
-            </div>
-
-            <ul>
-                <li>
-                    Conducted a mixed-methods climate vulnerability assessment
-                    using household surveys, KIIs, FGDs, GIS, ArcGIS, and
-                    Python to develop Climate Vulnerability Index (CVI) maps
-                    and assess gendered disaster risk and women's empowerment
-                    for Community-Based Disaster Risk Reduction (CBDRR) in
-                    coastal Bangladesh.
-                </li>
-            </ul>
-
-        </div>
-
-
-        <div class="item">
-
-            <div class="item-header">
-
-                <span class="item-title">
-                    DSAS-Based Analysis of Riverbank Erosion in Bagha
-                    Upazila, Rajshahi District: Exploring Socio-Economic
-                    Impacts and Adaptation Strategies
-                </span>
-
-            </div>
-
-            <ul>
-                <li>
-                    Applied GIS, Remote Sensing (Landsat), DSAS, and
-                    participatory research methods (FGDs, PRA, Atlas.ti)
-                    to assess riverbank erosion dynamics, socio-economic
-                    impacts, and inform climate adaptation and sustainable
-                    river management in Bangladesh.
-                </li>
-            </ul>
-
-        </div>
-
-
-        <div class="item">
-
-            <div class="item-header">
-
-                <span class="item-title">
-                    Streetscape Designing for Context-Specific Urban Roads
-                    Using Environmental and Cultural Elements
-                </span>
-
-            </div>
-
-            <ul>
-                <li>
-                    Developed climate-responsive and culturally sensitive
-                    streetscape strategies by incorporating ecological design,
-                    carbon sequestration planning, urban heat mitigation,
-                    and local cultural elements, providing a replicable
-                    framework for sustainable streetscape development in
-                    intermediate South Asian cities.
-                </li>
-            </ul>
-
-        </div>
-
-
-        <div class="item">
-
-            <div class="item-header">
-
-                <span class="item-title">
-                    Inter-Industrial Flow Analysis using Multiplier Effects
-                    and Graph Theory
-                </span>
-
-            </div>
-
-            <ul>
-                <li>
-                    Integrated Input–Output analysis, Structural Multiplier
-                    Analysis, and Graph Theory to identify key industrial
-                    linkages and high-impact sectors for sustainable economic
-                    planning in Bangladesh.
-                </li>
-            </ul>
-
-        </div>
-
-
-        <div class="item">
-
-            <div class="item-header">
-
-                <span class="item-title">
-                    Route-wise Railway Profit Prediction Using Bayesian
-                    Hierarchical Modeling in West Zone, Bangladesh
-                </span>
-
-            </div>
-
-            <ul>
-                <li>
-                    Developed a Bayesian Hierarchical Model to predict
-                    route-wise railway profitability in Bangladesh's West
-                    Zone, enabling data-driven route rationalization and
-                    financial planning using multi-year passenger and
-                    revenue data.
-                </li>
-            </ul>
-
-        </div>
-
-
-        <div class="item">
-
-            <div class="item-header">
-
-                <span class="item-title">
-                    Examining Traffic Patterns and Intersection Performance
-                    at Aam Chottor Intersection in Rajshahi City: Findings
-                    from a Traffic Volume Survey
-                </span>
-
-            </div>
-
-            <ul>
-                <li>
-                    The research evaluated intersection performance using
-                    PCU, V/C ratio, and Peak Hour Factor (PHF), providing
-                    recommendations for improving urban traffic management
-                    and transportation planning.
-                </li>
-            </ul>
-
-        </div>
-
-
-        <div class="item">
-
-            <div class="item-header">
-
-                <span class="item-title">
-                    Assessment of Scenario-Based Sectoral Carbon Emission
-                    Reduction Pathways for Bangladesh
-                </span>
-
-            </div>
-
-            <ul>
-                <li>
-                    Applied Input-Output (I-O) analysis, Marginal Abatement
-                    Cost Curve (MACC) modeling, and Graph Theory to evaluate
-                    sectoral emissions, industrial linkages, and sustainable
-                    development strategies.
-                </li>
-            </ul>
-
-        </div>
-
-
-        <div class="item">
-
-            <div class="item-header">
-
-                <span class="item-title">
-                    Exploring the Challenges and Opportunities of Migratory
-                    Students in Social, Economic, and Health Integration,
-                    Rajshahi, Bangladesh
-                </span>
-
-            </div>
-
-            <ul>
-                <li>
-                    Conducted questionnaire survey, SPSS-based data analysis,
-                    and statistical interpretation to provide evidence-based
-                    recommendations for improving student well-being and
-                    integration.
-                </li>
-            </ul>
-
-        </div>
-
-
-        <div class="item">
-
-            <div class="item-header">
-
-                <span class="item-title">
-                    Unveiling Potentials: A Strategic Initiative for
-                    Enhancing Recreational Facility and Improving Tourist
-                    Amenities at "I BADH", Rajshahi, Bangladesh
-                </span>
-
-            </div>
-
-            <ul>
-                <li>
-                    Developed a comprehensive recreational master plan using
-                    site analysis, field surveys, AutoCAD, SketchUp, and
-                    policy evaluation to enhance tourism, environmental
-                    sustainability, and community well-being.
-                </li>
-            </ul>
-
-        </div>
-
-    </section>
-
-
-    <!-- =========================
-         WORK EXPERIENCE
-    ========================= -->
-
-    <section id="work-experience">
-
-        <h2 class="section-title">
-            Work Experience
-        </h2>
-
-
-        <div class="item">
-
-            <div class="item-header">
-
-                <span class="item-title">
-                    GIS Analyst – Vista Consultants BD, Bangladesh
-                </span>
-
-                <span class="item-date">
-                    July 05, 2025 – August 01, 2026
-                </span>
-
-            </div>
-
-            <ul>
-
-                <li>
-                    Contributed to urban planning and infrastructure projects
-                    under the Improving Urban Governance & Infrastructure
-                    Program (IUGIP).
-                </li>
-
-                <li>
-                    Assisted in water supply management, wastewater management,
-                    and solid waste management planning and analysis.
-                </li>
-
-                <li>
-                    Prepared and digitized Mouza maps using drone imagery
-                    and GIS techniques.
-                </li>
-
-                <li>
-                    Updated and maintained geospatial databases to support
-                    planning and project implementation.
-                </li>
-
-                <li>
-                    Supported field surveys, spatial data collection,
-                    map preparation, and technical reporting.
-                </li>
-
-            </ul>
-
-            <div class="tools-box">
-                Tools: ArcGIS, Drone Imagery, GIS Mapping,
-                Spatial Databases, Microsoft Office
-            </div>
-
-        </div>
-
-
-        <div class="item">
-
-            <div class="item-header">
-
-                <span class="item-title">
-
-                    Internship –
-                    <a
-                        href="https://www.scplbd.com/"
-                        target="_blank"
-                    >
-                        Sheltech Consultants (Pvt.) Ltd.
-                    </a>
-
-                    Dhaka, Bangladesh
-
-                </span>
-
-                <span class="item-date">
-                    Feb 28, 2025 – Mar 25, 2025
-                </span>
-
-            </div>
-
-            <ul>
-
-                <li>
-                    Assisted in urban and infrastructure planning projects
-                    through research and GIS-based analysis
-                </li>
-
-                <li>
-                    Prepared technical reports and supported consultants
-                    in field surveys
-                </li>
-
-                <li>
-                    Gained practical exposure to master planning,
-                    consultancy workflows, and spatial data handling
-                </li>
-
-            </ul>
-
-            <div class="tools-box">
-                Tools: ArcGIS, KoboToolbox, MS Office, GIS Mapping
-            </div>
-
-        </div>
-
-
-        <div class="item">
-
-            <div class="item-header">
-
-                <span class="item-title">
-
-                    Research Assistant (RA) –
-                    <a
-                        href="https://dncc.gov.bd/"
-                        target="_blank"
-                    >
-                        Dhaka North City Corporation
-                    </a>
-
-                    (DNCC), in collaboration with Global Development
-                    and Research Initiative (GDRI), Dhaka, Bangladesh
-
-                </span>
-
-                <span class="item-date">
-                    Jun 2, 2024 – Sep 30, 2024
-                </span>
-
-            </div>
-
-            <ul>
-
-                <li>
-                    Designed and conducted surveys and questionnaires
-                </li>
-
-                <li>
-                    Collected, processed, and analyzed large-scale
-                    urban data
-                </li>
-
-                <li>
-                    Produced GIS maps and analytical outputs for
-                    research purposes
-                </li>
-
-            </ul>
-
-            <div class="tools-box">
-                Tools: ArcGIS, Excel, Stata
-            </div>
-
-        </div>
-
-
-        <div class="item">
-
-            <div class="item-header">
-
-                <span class="item-title">
-                    Programme Management –
-                    “Planning Carnival 2022” – URP, RUET
-                </span>
-
-                <span class="item-date">
-                    Nov 20, 2022 – Nov 25, 2022
-                </span>
-
-            </div>
-
-            <ul>
-
-                <li>
-                    Assisted in organizing academic and technical events
-                    related to planning and GIS
-                </li>
-
-                <li>
-                    Coordinated with students and faculty for smooth
-                    program execution
-                </li>
-
-            </ul>
-
-        </div>
-
-    </section>
-
-
-    <!-- =========================
-         SKILLS SUMMARY
-    ========================= -->
-
-    <section id="skills-summary">
-
-        <h2 class="section-title">
-            Skills Summary
-        </h2>
-
-        <div class="skills-container">
-
-            <table class="skills-table">
-
-                <tr>
-                    <td>GIS & Remote Sensing</td>
-                    <td>
-                        ArcGIS Desktop/Pro (Advanced), QGIS,
-                        Google Earth Pro, ERDAS, ENVI,
-                        DroneDeploy, Pix4D
-                    </td>
-                </tr>
-
-                <tr>
-                    <td>Programming</td>
-                    <td>
-                        Python, C, HTML
-                    </td>
-                </tr>
-
-                <tr>
-                    <td>
-                        Data Analysis, Database Management & Statistics
-                    </td>
-
-                    <td>
-                        Microsoft Excel, SPSS, Stata, MySQL,
-                        Microsoft SQL, Microsoft PowerBI
-                    </td>
-                </tr>
-
-                <tr>
-                    <td>Survey & Field Tools</td>
-                    <td>
-                        KoboToolbox, ArcMap, FieldSurvey
-                    </td>
-                </tr>
-
-                <tr>
-                    <td>Documentation & Collaboration</td>
-                    <td>
-                        Microsoft Office Suites, Google Suites,
-                        Canva, Mendeley Citation Tools,
-                        Jupyter Notebook (Anaconda Navigator)
-                    </td>
-                </tr>
-
-                <tr>
-                    <td>Soft Skills</td>
-                    <td>
-                        Leadership & Adaptability, Time Management,
-                        Team Collaboration, Problem Solving,
-                        Communication
-                    </td>
-                </tr>
-
-            </table>
-
-        </div>
-
-    </section>
-
-
-    <!-- =========================
-         CERTIFICATIONS
-    ========================= -->
-
-    <section id="certifications">
-
-        <h2 class="section-title">
-            Certifications
-        </h2>
-
-        <div class="cert-grid">
-
-
-            <div class="cert-item">
-
-                <strong>
-                    Drone-Based Geospatial Data Collection and Processing
-                </strong>
-
-                <p>
-                    Department of URP, RUET | GIS Club & Tiller
-                </p>
-
-            </div>
-
-
-            <div class="cert-item">
-
-                <strong>
-                    Basic Programming with Python
-                </strong>
-
-                <p>
-                    EDGE-RUET IICT Digital Skills Training Program
-                    <br>
-                    (RUET × BCC × ICT Division)
-                </p>
-
-            </div>
-
-
-            <div class="cert-item">
-
-                <strong>
-                    Python Basics – University of Michigan
-                </strong>
-
-                <a
-                    class="cert-link"
-                    href="https://www.coursera.org/account/accomplishments/records/0VWQ421QIYW6"
-                    target="_blank"
-                >
-                    Verify Credential →
-                </a>
-
-            </div>
-
-
-            <div class="cert-item">
-
-                <strong>
-                    Machine Learning with Python – IBM
-                </strong>
-
-                <a
-                    class="cert-link"
-                    href="https://www.coursera.org/account/accomplishments/verify/YPMEIAG9BZRK"
-                    target="_blank"
-                >
-                    Verify Credential →
-                </a>
-
-            </div>
-
-
-            <div class="cert-item">
-
-                <strong>
-                    Data Analysis with Python – IBM
-                </strong>
-
-                <a
-                    class="cert-link"
-                    href="https://www.coursera.org/account/accomplishments/verify/LW2YEVVVDJYJ"
-                    target="_blank"
-                >
-                    Verify Credential →
-                </a>
-
-            </div>
-
-
-            <div class="cert-item">
-
-                <strong>
-                    Deep Learning with Keras & TensorFlow – IBM
-                </strong>
-
-                <a
-                    class="cert-link"
-                    href="https://www.coursera.org/account/accomplishments/verify/6LHLVF2Q2A4W"
-                    target="_blank"
-                >
-                    Verify Credential →
-                </a>
-
-            </div>
-
-
-            <div class="cert-item">
-
-                <strong>
-                    Introduction to Neural Networks & PyTorch – IBM
-                </strong>
-
-                <a
-                    class="cert-link"
-                    href="https://www.coursera.org/account/accomplishments/verify/WJHAM8Z04CUI"
-                    target="_blank"
-                >
-                    Verify Credential →
-                </a>
-
-            </div>
-
-
-            <div class="cert-item">
-
-                <strong>
-                    Six Sigma and the Organization (Advanced) –
-                    Kennesaw State University
-                </strong>
-
-                <a
-                    class="cert-link"
-                    href="https://coursera.org/verify/I17HCWKL0H4N"
-                    target="_blank"
-                >
-                    Verify Credential →
-                </a>
-
-            </div>
-
-
-            <div class="cert-item">
-
-                <strong>
-                    Remote Sensing & Satellite Image Processing
-                    with the EOS Platform
-                </strong>
-
-                <p>
-                    GEO University
-                </p>
-
-            </div>
-
-
-            <div class="cert-item">
-
-                <strong>
-                    Advanced Archaeological Remote Sensing:
-                    Site Prospection, Landscape Archaeology
-                    and Heritage Protection in MENA
-                </strong>
-
-                <p>
-                    Durham University, University of Leicester,
-                    University of Oxford & British Council
-                    via FutureLearn
-                </p>
-
-            </div>
-
-
-            <div class="cert-item">
-
-                <strong>
-                    Introduction to LaTeX
-                </strong>
-
-                <p>
-                    GEO University
-                </p>
-
-            </div>
-
-
-            <div class="cert-item">
-
-                <strong>
-                    Tutorial on CloudSigma Online Platform
-                </strong>
-
-                <p>
-                    GEO University
-                </p>
-
-            </div>
-
-
-            <div class="cert-item">
-
-                <strong>
-                    GIS Knowledge Assessment Quiz
-                </strong>
-
-                <p>
-                    GEO University
-                </p>
-
-            </div>
-
-
-            <div class="cert-item">
-
-                <strong>
-                    Introduction to Cloudeo's Geospatial Solutions
-                </strong>
-
-                <p>
-                    GEO University
-                </p>
-
-            </div>
-
-
-            <div class="cert-item">
-
-                <strong>
-                    Hyperspectral Thermal Image Unmixing
-                </strong>
-
-                <p>
-                    GEO University
-                </p>
-
-            </div>
-
-
-            <div class="cert-item">
-
-                <strong>
-                    Coordinate Reference System, Projections
-                    & Spatial Data Representation
-                </strong>
-
-                <p>
-                    GEO University
-                </p>
-
-            </div>
-
-
-            <div class="cert-item">
-
-                <strong>
-                    Orthorectification of Aerial Imagery
-                    through Orthophoto.io
-                </strong>
-
-                <p>
-                    GEO University
-                </p>
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- =========================
-         REFERENCES
-    ========================= -->
-
-    <section id="references" style="border-bottom: none;">
-
-        <h2 class="section-title">
-            References
-        </h2>
-
-        <div class="ref-grid">
-
-
-            <div class="ref-content">
-
-                <strong>
-                    <a
-                        href="https://www.urp.ruet.ac.bd/mawakilwakil"
-                        target="_blank"
-                    >
-                        Dr. Md. Abdul Wakil
-                    </a>
-                </strong>
-
-                Professor & Head
-
-                <br><br>
-
-                Department of Urban and Regional Planning (URP)
-
-                <br><br>
-
-                Rajshahi University of Engineering & Technology (RUET)
-
-                <br><br>
-
-                Email:
-
-                <a
-                    href="mailto:mawakil@urp.ruet.ac.bd"
-                    class="ref-email"
-                >
-                    mawakil@urp.ruet.ac.bd
-                </a>
-
-            </div>
-
-
-            <div class="ref-content">
-
-                <strong>
-                    <a
-                        href="https://www.urp.ruet.ac.bd/"
-                        target="_blank"
-                    >
-                        Muhammad Waresul Hassan Nipun
-                    </a>
-                </strong>
-
-                Assistant Professor
-
-                <br><br>
-
-                Department of Urban and Regional Planning (URP)
-
-                <br><br>
-
-                Rajshahi University of Engineering & Technology (RUET)
-
-                <br><br>
-
-                Email:
-
-                <a
-                    href="mailto:waresulhassan@urp.ruet.ac.bd"
-                    class="ref-email"
-                >
-                    waresulhassan@urp.ruet.ac.bd
-                </a>
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- =========================
-         DOWNLOAD CV
-    ========================= -->
-
-    <section
-        id="download-cv"
-        style="border-bottom: none;"
-    >
-
-        <div class="download-container">
-
-            <h2 class="section-title">
-                Download CV
-            </h2>
-
-            <p style="margin-bottom: 25px; color: #64748b;">
-                Download my latest Curriculum Vitae for detailed
-                information about my education, research, skills,
-                and professional experience.
-            </p>
-
+        <div class="cert-item">
+            <strong>
+                Python Basics – University of Michigan
+            </strong>
             <a
-                href="CV_Helalur_Rahman_Swapon.pdf"
-                download
-                class="download-btn"
+                class="cert-link"
+                href="https://www.coursera.org/account/accomplishments/records/0VWQ421QIYW6"
+                target="_blank"
             >
-                ⬇ Download CV: Helalur Rahman Swapon
+                Verify Credential →
+            </a>
+        </div>
+
+        <div class="cert-item">
+            <strong>
+                Machine Learning with Python – IBM
+            </strong>
+            <a
+                class="cert-link"
+                href="https://www.coursera.org/account/accomplishments/verify/YPMEIAG9BZRK"
+                target="_blank"
+            >
+                Verify Credential →
+            </a>
+        </div>
+
+        <div class="cert-item">
+            <strong>
+                Data Analysis with Python – IBM
+            </strong>
+            <a
+                class="cert-link"
+                href="https://www.coursera.org/account/accomplishments/verify/LW2YEVVVDJYJ"
+                target="_blank"
+            >
+                Verify Credential →
+            </a>
+        </div>
+
+        <div class="cert-item">
+            <strong>
+                Deep Learning with Keras & TensorFlow – IBM
+            </strong>
+            <a
+                class="cert-link"
+                href="https://www.coursera.org/account/accomplishments/verify/6LHLVF2Q2A4W"
+                target="_blank"
+            >
+                Verify Credential →
+            </a>
+        </div>
+
+        <div class="cert-item">
+            <strong>
+                Introduction to Neural Networks & PyTorch – IBM
+            </strong>
+            <a
+                class="cert-link"
+                href="https://www.coursera.org/account/accomplishments/verify/WJHAM8Z04CUI"
+                target="_blank"
+            >
+                Verify Credential →
+            </a>
+        </div>
+
+        <div class="cert-item">
+            <strong>
+                Six Sigma and the Organization (Advanced) –
+                Kennesaw State University
+            </strong>
+            <a
+                class="cert-link"
+                href="https://coursera.org/verify/I17HCWKL0H4N"
+                target="_blank"
+            >
+                Verify Credential →
+            </a>
+        </div>
+
+        <div class="cert-item">
+            <strong>
+                Remote Sensing & Satellite Image Processing
+                with the EOS Platform
+            </strong>
+            <p>GEO University</p>
+        </div>
+
+        <div class="cert-item">
+            <strong>
+                Advanced Archaeological Remote Sensing:
+                Site Prospection, Landscape Archaeology
+                and Heritage Protection in MENA
+            </strong>
+            <p>
+                Durham University, University of Leicester,
+                University of Oxford & British Council via FutureLearn
+            </p>
+        </div>
+
+        <div class="cert-item">
+            <strong>
+                Introduction to LaTeX
+            </strong>
+            <p>GEO University</p>
+        </div>
+
+        <div class="cert-item">
+            <strong>
+                Tutorial on CloudSigma Online Platform
+            </strong>
+            <p>GEO University</p>
+        </div>
+
+        <div class="cert-item">
+            <strong>
+                GIS Knowledge Assessment Quiz
+            </strong>
+            <p>GEO University</p>
+        </div>
+
+        <div class="cert-item">
+            <strong>
+                Introduction to Cloudeo's Geospatial Solutions
+            </strong>
+            <p>GEO University</p>
+        </div>
+
+        <div class="cert-item">
+            <strong>
+                Hyperspectral Thermal Image Unmixing
+            </strong>
+            <p>GEO University</p>
+        </div>
+
+        <div class="cert-item">
+            <strong>
+                Coordinate Reference System, Projections &
+                Spatial Data Representation
+            </strong>
+            <p>GEO University</p>
+        </div>
+
+        <div class="cert-item">
+            <strong>
+                Orthorectification of Aerial Imagery
+                through Orthophoto.io
+            </strong>
+            <p>GEO University</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- REFERENCES -->
+
+<section id="references" style="border-bottom: none;">
+
+    <h2 class="section-title">
+        References
+    </h2>
+
+    <div class="ref-grid">
+
+        <div class="ref-content">
+
+            <strong>
+                <a
+                    href="https://www.urp.ruet.ac.bd/mawakilwakil"
+                    target="_blank"
+                >
+                    Dr. Md. Abdul Wakil
+                </a>
+            </strong>
+
+            Professor & Head
+
+            <br><br>
+
+            Department of Urban and Regional Planning (URP)
+
+            <br><br>
+
+            Rajshahi University of Engineering & Technology (RUET)
+
+            <br><br>
+
+            Email:
+            <a
+                href="mailto:mawakil@urp.ruet.ac.bd"
+                class="ref-email"
+            >
+                mawakil@urp.ruet.ac.bd
             </a>
 
         </div>
 
-    </section>
+
+        <div class="ref-content">
+
+            <strong>
+                <a
+                    href="https://www.urp.ruet.ac.bd/"
+                    target="_blank"
+                >
+                    Muhammad Waresul Hassan Nipun
+                </a>
+            </strong>
+
+            Assistant Professor
+
+            <br><br>
+
+            Department of Urban and Regional Planning (URP)
+
+            <br><br>
+
+            Rajshahi University of Engineering & Technology (RUET)
+
+            <br><br>
+
+            Email:
+            <a
+                href="mailto:waresulhassan@urp.ruet.ac.bd"
+                class="ref-email"
+            >
+                waresulhassan@urp.ruet.ac.bd
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- DOWNLOAD CV -->
+
+<section
+    id="download-cv"
+    style="border-bottom: none;"
+>
+
+    <div class="download-container">
+
+        <a
+            href="CV_Helalur_Rahman_Swapon.pdf"
+            target="_blank"
+            class="download-btn"
+        >
+            ⬇ Download CV: Helalur Rahman Swapon
+        </a>
+
+    </div>
+
+</section>
+```
 
 </div>
 
-
-<!-- =========================
-     FOOTER
-========================= -->
+<!-- FOOTER -->
 
 <footer>
-
-    &copy; 2026 Helalur Rahman Swapon.
-    All Rights Reserved.
-
+    &copy; 2026 Helalur Rahman Swapon. All Rights Reserved.
 </footer>
 
-
-<!-- =========================
-     TYPEWRITER + ACTIVE MENU
-========================= -->
+<!-- JAVASCRIPT -->
 
 <script>
 
@@ -1709,7 +1611,9 @@
                 link.getAttribute("href") ===
                 "#" + current
             ) {
+
                 link.classList.add("active");
+
             }
 
         });
@@ -1728,4 +1632,3 @@
 
 </body>
 </html>
-```
